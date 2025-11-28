@@ -1,0 +1,61 @@
+target_url: "https://www.traveloka.com/id-id/hotel/indonesia/city/subang-104594"
+
+selectors:
+  list_page:
+    # Container utama agar tidak mengambil rekomendasi
+    list_container: 'div[data-testid="popular-hotel-list"]'
+    # Kartu hotel spesifik
+    card_container: 'div[data-testid^="popular-hotel-card-container-"]'
+    # Link hotel
+    link: 'a::attr(href)'
+    # Pagination container
+    pagination_container: 'div[data-testid="popular-hotel-pagination"]'
+
+  detail_page:
+    # Elemen kunci untuk menunggu halaman loading (Judul Hotel)
+    wait_element: 'h1[data-testid="display_name_label"]'
+    
+    # --- Identitas ---
+    nama_akomodasi: 'h1[data-testid="display_name_label"]::text'
+    tipe_akomodasi: 'div[data-testid="header_accom_type"]::text'
+    bintang_container: 'div[data-testid="header_star_rating"] svg'
+    
+    # --- Review ---
+    rating_review: 'div[data-testid="summary-review-ugc"] div[aria-level="3"]::text'
+    # Mengambil text seperti "(167)" atau "167 ulasan"
+    jumlah_ulasan: 'div[data-testid="summary-review-ugc"] div[data-testid="popular-hotel-total-review"]::text'
+    teks_rating: 'div[data-testid="summary-review-ugc"] div[data-testid="popular-hotel-rating-info"]::text'
+
+    # --- Lokasi ---
+    section_location: 'div[data-testid="section-location"]'
+    alamat_text: 'div[data-testid="section-location"] div[dir="auto"].css-cens5h::text'
+    static_map_img: 'div[data-testid="location-static-map"] img::attr(src)'
+    # Landmark rows (Nama & Jarak)
+    landmark_row: 'div.r-1wtj0ep' 
+
+    # --- Deskripsi ---
+    section_about: 'div[data-testid="section-about"]'
+    about_content: 'div[data-testid="about-content"] *::text'
+    about_fallback: 'div[data-testid="summary-description-fullwidth"]::text'
+
+    # --- Fasilitas ---
+    section_facility: 'div[data-testid="section-facility"]'
+    # Mengambil semua text div di dalam section fasilitas
+    facility_items: 'div[dir="auto"]::text'
+
+    # --- Kebijakan ---
+    section_policy: 'div[data-testid="section-policy"]'
+    policy_rows: 'tr'
+
+    # --- Kamar (Strict Scope) ---
+    section_room: 'div[data-testid="section-room-search"]'
+    # Group kamar (misal: Superior Twin)
+    room_group: 'div[data-testid="room_inventory_group_card"]'
+    room_group_name: 'h3[data-testid^="room-name-"]::text'
+    # Varian kamar (misal: Sarapan)
+    room_card: 'div[data-testid="room_inventory_card"]'
+    room_name: 'div[data-testid="room_inventory_name"]::text'
+    room_price: 'div[data-testid="room_inventory_cheapest_rate"]::text'
+    room_price_original: 'div[data-testid^="inv-original-rate"]::text'
+    room_breakfast: 'div[data-testid="room_inventory_breakfast"]::text'
+    room_policy: 'div[data-testid="text_cancellation_policy"]::text'

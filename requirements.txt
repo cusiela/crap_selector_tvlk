@@ -1,0 +1,4 @@
+scrapy
+PyYAML
+selenium
+requests
